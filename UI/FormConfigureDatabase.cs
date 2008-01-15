@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 
-namespace WindowsFormsFramework.Gui
+namespace WindowsFormsFramework.UI
 {
     public partial class FormConfigureDatabase : Form
     {

@@ -1,4 +1,4 @@
-﻿namespace WindowsFormsFramework.Gui
+﻿namespace WindowsFormsFramework.UI
 {
     partial class FormConfigureDatabase
     {
