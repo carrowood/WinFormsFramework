@@ -3,11 +3,11 @@ using System.Drawing;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
-using WinFormsFramework.Gui.Util;
+using WinFormsFramework.UI.Util;
 using WinFormsFramework.Database;
 using System.Configuration;
 
-namespace WinFormsFramework.Gui
+namespace WinFormsFramework.UI
 {
     public partial class MainForm : Form
     {

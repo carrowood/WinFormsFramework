@@ -6,7 +6,7 @@ using System.Windows.Forms;
 using System.Data;
 using Microsoft.Win32;
 
-namespace WinFormsFramework.Gui.Util
+namespace WinFormsFramework.UI.Util
 {
     public class PersistWindowState : System.ComponentModel.Component
     {

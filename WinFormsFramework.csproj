@@ -41,31 +41,31 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Database\DatabaseManager.cs" />
-    <Compile Include="Gui\ExceptionDialog.cs">
+    <Compile Include="UI\ExceptionDialog.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Gui\MainForm.cs">
+    <Compile Include="UI\MainForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Gui\MainForm.Designer.cs">
+    <Compile Include="UI\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="Gui\SplashScreen.cs">
+    <Compile Include="UI\SplashScreen.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Gui\Uti\PersistentWindowState.cs">
+    <Compile Include="UI\Uti\PersistentWindowState.cs">
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Gui\ExceptionDialog.resx">
+    <EmbeddedResource Include="UI\ExceptionDialog.resx">
       <DependentUpon>ExceptionDialog.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Gui\MainForm.resx">
+    <EmbeddedResource Include="UI\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Gui\SplashScreen.resx">
+    <EmbeddedResource Include="UI\SplashScreen.resx">
       <DependentUpon>SplashScreen.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>

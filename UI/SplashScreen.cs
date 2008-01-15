@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using System.Threading;
 
-namespace WinFormsFramework.Gui
+namespace WinFormsFramework.UI
 {
    internal class SplashForm : Form
    {

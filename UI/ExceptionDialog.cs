@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Windows.Forms;
 
-namespace WinFormsFramework.Gui
+namespace WinFormsFramework.UI
 {
 	public class ExceptionDialog : System.Windows.Forms.Form
 	{

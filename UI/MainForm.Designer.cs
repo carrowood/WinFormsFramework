@@ -1,4 +1,4 @@
-﻿namespace WinFormsFramework.Gui
+﻿namespace WinFormsFramework.UI
 {
     partial class MainForm
     {
