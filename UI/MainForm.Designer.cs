@@ -1,6 +1,6 @@
 ﻿namespace WinFormsFramework.UI
 {
-    partial class MainForm
+    partial class FormMain
     {
         /// <summary>
         /// Required designer variable.

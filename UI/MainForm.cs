@@ -9,7 +9,7 @@ using System.Configuration;
 
 namespace WinFormsFramework.UI
 {
-    public partial class MainForm : Form
+    public partial class FormMain : Form
     {
         private PersistWindowState _windowState;
         static internal System.Diagnostics.FileVersionInfo _appVersionInfo =
@@ -29,7 +29,7 @@ namespace WinFormsFramework.UI
             AppDomain.CurrentDomain.UnhandledException += new UnhandledExceptionEventHandler(CurrentDomain_UnhandledException);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            Application.Run(new FormMain());
         }
 
         static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
@@ -66,7 +66,7 @@ namespace WinFormsFramework.UI
             }
         }
 
-        public MainForm()
+        public FormMain()
         {
             InitializeComponent();
             PersistFormState();
@@ -93,21 +93,36 @@ namespace WinFormsFramework.UI
                 Thread.Sleep(100);
 
                 splashScreen.UpdateStatus("Checking Configuration...");
+                DatabaseManager databaseManager = null;
                 try
                 {
-                    DatabaseManager databaseManager = new DatabaseManager();
-                    if (databaseManager.IsConnectionStringDefaultValue() || !databaseManager.IsDefinedConnectionStringValid())
+                    databaseManager = new DatabaseManager();
+                    if (databaseManager.IsConnectionStringDefaultValue())
                     {
-                        // TODO: This is temp code
                         splashScreen.Close();
-                        MessageBox.Show(this, "You need to define your database." , "Invalid Configuration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        Application.Exit();
+                        MessageBox.Show(this, "You need to define your database.", "Invalid Configuration", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                        FormConfigureDatabase dialog = new FormConfigureDatabase(databaseManager);
+                        dialog.PopulateFormWithConnectionString(databaseManager.ConnectionStringDefined());
+                        DialogResult result = dialog.ShowDialog();
+                        if (result == DialogResult.Cancel)
+                        {
+                            dialog.Dispose();
+                            this.Dispose();
+                            Application.Exit();
+                        }
+                        else
+                        {
+                            DatabaseManager.WriteConnectionString(dialog.BuildConnectionStringFromForm());
+                            splashScreen = new SplashScreen(splashImage, _appVersionInfo);
+                        }
                     }
                 }
                 catch (ConfigurationErrorsException ex)
                 {
                     splashScreen.Close();
-                    MessageBox.Show(this, "The configuration file is incomplete or invalid. \n\n Please re-install the application and try again. \n\n Details: " + ex.Message, "Critical Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, "The configuration file is incomplete or invalid. \n\n Please re-install the application and try again. \n\n Details:\n" + ex.Message, "Critical Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    this.Dispose();
                     Application.Exit();
                 }
 
@@ -118,6 +133,27 @@ namespace WinFormsFramework.UI
 
                 splashScreen.UpdateStatus("Testing DB Access...");
                 Thread.Sleep(100);
+                if (!databaseManager.IsConnectionStringValid())
+                {
+                    bool isValid = false;
+                    splashScreen.Close();
+                    FormConfigureDatabase dialog = new FormConfigureDatabase(databaseManager);
+                    dialog.PopulateFormWithConnectionString(databaseManager.ConnectionStringDefined());
+                    DialogResult result = DialogResult.OK;
+
+                    while (!isValid && result == DialogResult.OK)
+                    {
+                        MessageBox.Show("Unable to connect to the database.", "Unable to connect", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        result = dialog.ShowDialog();
+
+                        isValid = databaseManager.IsConnectionStringValid(dialog.BuildConnectionStringFromForm());
+                    }
+                    if (result == DialogResult.Cancel)
+                    {
+                        Application.Exit();
+                    }
+                    splashScreen = new SplashScreen(splashImage, _appVersionInfo);
+                }
 
                 splashScreen.UpdateStatus("Loading...");
                 Thread.Sleep(100);

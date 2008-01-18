@@ -8,7 +8,7 @@ namespace WinFormsFramework.UI
    internal class SplashForm : Form
    {
        //System.Windows.Forms.Timer m_Timer;
-      private System.ComponentModel.IContainer components;
+      //private System.ComponentModel.IContainer components;
       private Label labelStatus;
       private Bitmap bitmap = null;
 
