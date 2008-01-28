@@ -36,10 +36,12 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ApplicationConfigurationManager.cs" />
     <Compile Include="Database\DatabaseManager.cs" />
     <Compile Include="UI\ExceptionDialog.cs">
       <SubType>Form</SubType>
@@ -100,9 +102,13 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Splash.bmp">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
+    <ProjectReference Include="..\..\IDesign WinFormsEx\trunk\WinFormsEx.csproj">
+      <Project>{E5766ADC-1C59-42AF-A146-A1501491FD04}</Project>
+      <Name>WinFormsEx</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="UI\Splash.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
