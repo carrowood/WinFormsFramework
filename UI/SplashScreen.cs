@@ -1,5 +1,6 @@
 using System;
 using System.Drawing;
+using System.Diagnostics;
 using System.Windows.Forms;
 using System.Threading;
 using System.Reflection;
@@ -11,6 +12,7 @@ namespace WinFormsFramework.UI
     {
         private Label labelStatus;
         private Image image = null;
+        private Label labelVersion;
 
         public Label StatusLabel
         {
@@ -19,15 +21,18 @@ namespace WinFormsFramework.UI
         }
         bool m_HideSplash = false;
 
-        public SplashForm()
+        public SplashForm(FileVersionInfo version)
         {
             InitializeComponent();
             image = GetEmbeddedImage(Assembly.GetEntryAssembly().GetName().Name + ".UI.Splash.png");
 
             this.Paint += new PaintEventHandler(TextureBrush1);
             ClientSize = image.Size;
+
+            labelVersion.Text = version.ProductVersion;
             labelStatus.Location = new Point(0, ClientSize.Height - labelStatus.Height);
-            labelStatus.Width = ClientSize.Width;
+            labelStatus.Width = ClientSize.Width - labelVersion.Width;
+            labelVersion.Location = new Point(labelStatus.Width, ClientSize.Height - labelStatus.Height);
         }
 
         /// <summary>
@@ -36,7 +41,7 @@ namespace WinFormsFramework.UI
         private System.Drawing.Image GetEmbeddedImage(string resourceName)
         {
             Stream resourceStream = Assembly.GetEntryAssembly().GetManifestResourceStream(resourceName);
-            if (resourceStream == null) 
+            if (resourceStream == null)
                 return null;
             System.Drawing.Image img = System.Drawing.Image.FromStream(resourceStream);
             return img;
@@ -57,21 +62,33 @@ namespace WinFormsFramework.UI
         void InitializeComponent()
         {
             this.labelStatus = new System.Windows.Forms.Label();
+            this.labelVersion = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // labelStatus
             // 
             this.labelStatus.BackColor = System.Drawing.Color.Transparent;
-            this.labelStatus.Location = new System.Drawing.Point(-3, 151);
+            this.labelStatus.Location = new System.Drawing.Point(-1, 123);
             this.labelStatus.Name = "labelStatus";
             this.labelStatus.Size = new System.Drawing.Size(233, 23);
             this.labelStatus.TabIndex = 1;
             this.labelStatus.Text = "Status...";
             // 
+            // labelVersion
+            // 
+            this.labelVersion.AutoSize = true;
+            this.labelVersion.BackColor = System.Drawing.Color.Transparent;
+            this.labelVersion.Location = new System.Drawing.Point(-1, 146);
+            this.labelVersion.Name = "labelVersion";
+            this.labelVersion.Size = new System.Drawing.Size(48, 13);
+            this.labelVersion.TabIndex = 2;
+            this.labelVersion.Text = "Version: ";
+            // 
             // SplashForm
             // 
             this.ClientSize = new System.Drawing.Size(227, 172);
             this.ControlBox = false;
+            this.Controls.Add(this.labelVersion);
             this.Controls.Add(this.labelStatus);
             this.Cursor = System.Windows.Forms.Cursors.AppStarting;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -80,6 +97,7 @@ namespace WinFormsFramework.UI
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.TopMost = true;
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
         #endregion
@@ -106,12 +124,18 @@ namespace WinFormsFramework.UI
     {
         public SplashScreen()
         {
-            Show();
+            FileVersionInfo version = FileVersionInfo.GetVersionInfo(Assembly.GetEntryAssembly().Location);
+            Show(version);
         }
 
-        void Show()
+        public SplashScreen(FileVersionInfo version)
         {
-            m_SplashForm = new SplashForm();
+            Show(version);
+        }
+
+        void Show(FileVersionInfo version)
+        {
+            m_SplashForm = new SplashForm(version);
             m_SplashForm.StatusLabel.BringToFront();
             m_SplashForm.Show();
         }
